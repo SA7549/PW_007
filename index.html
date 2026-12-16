@@ -1,538 +1,643 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Class 10 Study Hub</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Typing50 — 50 Level Typing App | @SHIVANAND ARYAN</title>
   <style>
-    :root {
-      --bg: #f5f2ec;
-      --surface: #fffef9;
-      --surface-2: #faf7f0;
-      --primary: #c88a1a;
-      --primary-dark: #7d4e0e;
-      --primary-light: #faefd3;
-      --primary-glow: rgba(200, 138, 26, 0.16);
-      --text: #1c1814;
-      --text-2: #44403a;
-      --muted: #78706a;
-      --border: #e5e0d5;
-      --sidebar-w: 220px;
-      --topbar-h: 64px;
-      --radius: 12px;
-      --shadow: 0 4px 16px rgba(28, 24, 20, 0.07);
-    }
-
-    *, *::before, *::after {
+    * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
-
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      overflow-x: hidden;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: var(--sidebar-w);
-      height: 100vh;
-      background: var(--surface);
-      border-right: 1px solid var(--border);
-      padding: 20px 12px;
-      z-index: 200;
-      transition: transform 0.25s ease;
-    }
-
-    .sidebar-logo {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 0 10px 20px;
-      cursor: pointer;
-    }
-
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logo-text {
-      font-size: 1.05rem;
-      font-weight: 800;
-    }
-
-    .sidebar-nav ul {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .nav-item {
-      padding: 10px 14px;
-      border-radius: 8px;
-      color: var(--muted);
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-    }
-
-    .nav-item:hover,
-    .nav-item.active {
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-
-    /* Main Wrapper & Topbar */
-    .main-wrapper {
-      margin-left: var(--sidebar-w);
+      margin: 0;
+      padding: clamp(16px, 4vw, 32px) clamp(12px, 3vw, 20px) clamp(14px, 3vw, 22px);
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24), transparent 40%),
+        radial-gradient(circle at 88% 18%, rgba(251, 113, 133, 0.22), transparent 44%),
+        radial-gradient(circle at 50% 92%, rgba(167, 139, 250, 0.2), transparent 50%),
+        linear-gradient(150deg, #060c1d 0%, #101130 52%, #050a17 100%);
+      color: #f8fafc;
       min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
-    }
-
-    .topbar {
-      position: fixed;
-      top: 0;
-      left: var(--sidebar-w);
-      right: 0;
-      height: var(--topbar-h);
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 0 24px;
-      z-index: 150;
+      align-items: center;
     }
-
-    .hamburger-btn {
-      display: none;
-      width: 38px;
-      height: 38px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .search-container {
-      flex: 1;
-      max-width: 420px;
-    }
-
-    .search-input {
+    .card {
+      background: linear-gradient(160deg, rgba(14, 27, 56, 0.92), rgba(7, 14, 30, 0.97));
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      padding: clamp(20px, 4.5vw, 28px) clamp(15px, 4vw, 24px);
+      max-width: 640px;
       width: 100%;
-      height: 40px;
-      padding: 0 14px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 0.9rem;
-      outline: none;
+      margin: auto;
+      border-radius: 22px;
+      box-shadow:
+        0 20px 50px rgba(0, 0, 0, 0.68),
+        0 0 32px rgba(56, 189, 248, 0.14);
+      backdrop-filter: blur(12px);
+      animation: fadeUp 0.45s ease-out;
     }
-
-    .search-input:focus {
-      border-color: var(--primary);
-      background: var(--surface);
-      box-shadow: 0 0 0 3px var(--primary-glow);
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
-
-    .count-pill {
-      padding: 6px 12px;
+    .header-center {
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-      font-size: 0.8rem;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    /* Content Area */
-    .content-area {
-      margin-top: var(--topbar-h);
-      padding: 24px;
-    }
-
-    .page-header {
-      margin-bottom: 18px;
-    }
-
-    .page-title {
-      font-size: 1.55rem;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #e11d48, #0284c7);
+      background-size: 220% auto;
+      color: #ffffff;
       font-weight: 800;
+      font-size: 12px;
+      letter-spacing: 1.2px;
+      box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
+      animation: rgbFlowSlow 7.5s linear infinite;
     }
-
-    .page-subtitle {
-      color: var(--muted);
-      font-size: 0.9rem;
-      margin-top: 2px;
+    h2 {
+      margin: 0 0 6px;
+      font-size: clamp(21px, 4.8vw, 26px);
+      font-weight: 900;
+      text-align: center;
+      background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb7185, #38bdf8);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 7.5s linear infinite;
     }
-
-    /* Subject Filter Tabs */
-    .filter-tabs {
+    .sub-text {
+      font-size: 13.5px;
+      color: #cbd5e1;
+      text-align: center;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    .level-bar {
       display: flex;
       gap: 8px;
+      align-items: center;
+      justify-content: space-between;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
     }
-
-    .ftab {
-      padding: 8px 16px;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text-2);
-      font-weight: 600;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .ftab.active {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    /* Cards Grid */
-    .resource-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .resource-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      border-top: 2px dashed var(--border);
-    }
-
-    .card-badges {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 6px;
-      background: var(--primary-light);
-      color: var(--primary-dark);
-    }
-
-    .badge--subject {
-      background: #e0e7ff;
-      color: #3730a3;
-    }
-
-    .card-title {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .card-desc {
-      font-size: 0.84rem;
-      color: var(--muted);
+    select {
       flex: 1;
-    }
-
-    .card-link {
-      display: inline-block;
-      text-align: center;
-      margin-top: 6px;
-      padding: 8px 12px;
-      border-radius: 8px;
-      background: var(--primary);
-      color: #fff;
+      min-width: 190px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(167, 139, 250, 0.45);
+      background: #0b1324;
+      color: #ffffff;
+      font-size: 14px;
       font-weight: 700;
-      font-size: 0.84rem;
-      text-decoration: none;
+      outline: none;
     }
-
-    .card-link:hover {
-      background: var(--primary-dark);
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 13px;
     }
-
-    .empty-box {
-      grid-column: 1 / -1;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 32px;
+    @media (min-width: 520px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+    .stat-pill {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(9, 17, 36, 0.94);
+      border: 1.5px solid rgba(167, 139, 250, 0.42);
+      font-weight: 700;
+      color: #bae6fd;
       text-align: center;
-      color: var(--muted);
+      animation: rgbBorderGlowSlow 8s linear infinite;
     }
-
-    .sidebar-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(28, 24, 20, 0.45);
-      z-index: 190;
+    .stat-pill.good {
+      color: #4ade80;
     }
-
-    @media (max-width: 1100px) {
-      .resource-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .stat-pill.warn {
+      color: #fbbf24;
+    }
+    .target-box {
+      padding: 16px 14px;
+      border-radius: 14px;
+      background: rgba(9, 17, 36, 0.92);
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      margin-bottom: 12px;
+    }
+    .stage-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #7dd3fc;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      margin-bottom: 8px;
+    }
+    .target-text {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: clamp(17px, 4vw, 21px);
+      line-height: 1.65;
+      letter-spacing: 0.6px;
+      word-break: break-word;
+      user-select: none;
+    }
+    .char-pending {
+      color: #94a3b8;
+    }
+    .char-correct {
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.12);
+      border-radius: 3px;
+    }
+    .char-wrong {
+      color: #f87171;
+      background: rgba(248, 113, 113, 0.22);
+      border-radius: 3px;
+    }
+    .char-current {
+      color: #ffffff;
+      background: rgba(56, 189, 248, 0.28);
+      border-bottom: 2px solid #38bdf8;
+      border-radius: 3px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 12px 14px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 16px;
+      line-height: 1.5;
+      border-radius: 12px;
+      border: 1.5px solid rgba(125, 211, 252, 0.34);
+      background: #0b1324;
+      color: #ffffff;
+      outline: none;
+      resize: vertical;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    textarea:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    }
+    .btn-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+    .action-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: linear-gradient(90deg, #0284c7, #7c3aed, #e11d48, #0284c7);
+      background-size: 220% auto;
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
+      transition: transform 0.15s, filter 0.2s;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    .action-btn:hover {
+      filter: brightness(1.1);
+    }
+    .action-btn:active {
+      transform: scale(0.98);
+    }
+    .secondary-btn {
+      padding: 10px 13px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 10px;
+      border: 1.5px solid rgba(167, 139, 250, 0.42);
+      background: rgba(11, 19, 36, 0.9);
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.2s;
+    }
+    .secondary-btn:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+    .status-msg {
+      margin-top: 12px;
+      min-height: 22px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-align: center;
+      color: #7dd3fc;
+    }
+    .quote-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(11, 19, 36, 0.85);
+      border-left: 3px solid #a78bfa;
+      font-size: 13px;
+      color: #cbd5e1;
+      text-align: center;
+      font-style: italic;
+    }
+    footer {
+      padding: 16px 10px 8px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+    .creator-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 22px;
+      border-radius: 999px;
+      background: rgba(8, 15, 32, 0.95);
+      border: 1.5px solid rgba(167, 139, 250, 0.55);
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.22);
+      font-size: clamp(11.5px, 3vw, 13px);
+      font-weight: 800;
+      letter-spacing: 1.3px;
+      animation: rgbBorderGlowSlow 8s linear infinite;
+      transition: transform 0.2s ease;
+    }
+    .creator-pill:hover {
+      transform: translateY(-1px) scale(1.02);
+    }
+    .creator-rgb-text {
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 900;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    @keyframes rgbFlowSlow {
+      0% {
+        background-position: 0% center;
+      }
+      100% {
+        background-position: 240% center;
       }
     }
-
-    @media (max-width: 768px) {
-      .sidebar {
-        transform: translateX(-100%);
+    @keyframes rgbBorderGlowSlow {
+      0% {
+        border-color: rgba(255, 59, 92, 0.72);
+        box-shadow: 0 0 20px rgba(255, 59, 92, 0.26);
       }
-      .sidebar.open {
-        transform: translateX(0);
+      33% {
+        border-color: rgba(46, 196, 182, 0.75);
+        box-shadow: 0 0 20px rgba(56, 189, 248, 0.28);
       }
-      .sidebar-overlay.open {
-        display: block;
+      66% {
+        border-color: rgba(168, 85, 247, 0.78);
+        box-shadow: 0 0 22px rgba(168, 85, 247, 0.28);
       }
-      .main-wrapper,
-      .topbar {
-        margin-left: 0;
-        left: 0;
-      }
-      .hamburger-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .resource-grid {
-        grid-template-columns: 1fr;
+      100% {
+        border-color: rgba(255, 59, 92, 0.72);
+        box-shadow: 0 0 20px rgba(255, 59, 92, 0.26);
       }
     }
   </style>
 </head>
 <body>
-  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+  <div class="card">
+    <div class="header-center">
+      <div class="badge">TYPING50 • 50 LEVELS</div>
+      <h2>Typing50 — Basic to Pro Typing</h2>
+    </div>
+    <p class="sub-text">Level 1 se ekadam basic keys ke saath shuru karein aur dheere-dheere Level 50 tak speed aur accuracy badhayein.</p>
 
-  <!-- Sidebar (Sirf Class 10 Subjects) -->
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-logo" id="logoHome">
-      <div class="logo-badge">10</div>
-      <span class="logo-text">Class 10 Hub</span>
+    <div class="level-bar">
+      <select id="levelSelect" aria-label="Choose Level"></select>
+      <button class="secondary-btn" type="button" onclick="resetCurrentLevel()">Reset Level</button>
     </div>
 
-    <nav class="sidebar-nav">
-      <ul id="sidebarSubjects">
-        <li class="nav-item active" data-subject="all">All Subjects</li>
-        <li class="nav-item" data-subject="Mathematics">Mathematics</li>
-        <li class="nav-item" data-subject="Science">Science</li>
-        <li class="nav-item" data-subject="Social Science">Social Science</li>
-        <li class="nav-item" data-subject="English">English</li>
-        <li class="nav-item" data-subject="Hindi">Hindi</li>
-      </ul>
-    </nav>
-  </aside>
+    <div class="stats-grid">
+      <div class="stat-pill" id="levelBadge">Level: 1 / 50</div>
+      <div class="stat-pill good" id="wpmBadge">WPM: 0</div>
+      <div class="stat-pill warn" id="accBadge">Accuracy: 100%</div>
+      <div class="stat-pill" id="timeBadge">Time: 00s</div>
+    </div>
 
-  <!-- Main Content -->
-  <div class="main-wrapper">
-    <header class="topbar">
-      <button class="hamburger-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+    <div class="target-box">
+      <div class="stage-label" id="stageLabel">Stage 1 • Home Row Basics</div>
+      <div class="target-text" id="targetText"></div>
+    </div>
 
-      <div class="search-container">
-        <input
-          type="text"
-          id="searchInput"
-          class="search-input"
-          placeholder="Class 10 book, chapter, ya subject search karein..."
-        />
-      </div>
+    <textarea id="typingInput" placeholder="Yahan type karna shuru karein..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
 
-      <div class="topbar-right">
-        <span class="count-pill" id="resourceCount">0 Items</span>
-      </div>
-    </header>
+    <div class="status-msg" id="statusMsg"></div>
 
-    <main class="content-area">
-      <div class="page-header">
-        <div>
-          <h1 class="page-title">Class 10 Study Resources</h1>
-          <p class="page-subtitle">Keval Class 10 ke subjects, books aur notes ka organized filter</p>
-        </div>
-      </div>
+    <div class="btn-row">
+      <button class="action-btn" id="nextLevelBtn" type="button" onclick="goToNextLevel()">Next Level</button>
+      <button class="secondary-btn" type="button" onclick="prevLevel()">Previous Level</button>
+    </div>
 
-      <!-- Subject Filter Tabs -->
-      <div class="filter-tabs" id="filterTabs">
-        <button class="ftab active" data-subject="all">All</button>
-        <button class="ftab" data-subject="Mathematics">Mathematics</button>
-        <button class="ftab" data-subject="Science">Science</button>
-        <button class="ftab" data-subject="Social Science">Social Science</button>
-        <button class="ftab" data-subject="English">English</button>
-        <button class="ftab" data-subject="Hindi">Hindi</button>
-      </div>
-
-      <!-- Cards Grid -->
-      <section class="resource-grid" id="resourceGrid"></section>
-    </main>
+    <div class="quote-box" id="quoteBox">
+      "Har roz 15 minute ki steady practice, ek din bina dekhe fast aur clean typing ki aadat bana deti hai."
+    </div>
   </div>
 
+  <footer>
+    <div class="creator-pill">
+      <span class="creator-rgb-text">CREATED BY @SHIVANAND ARYAN</span>
+    </div>
+  </footer>
+
   <script>
-    // Keval Class 10 ke resources yahan rakhein
-    const CLASS_10_RESOURCES = [
-      {
-        id: 1,
-        title: "Class 10 Mathematics — Chapter Notes & Practice",
-        subject: "Mathematics",
-        desc: "Polynomials, Quadratic Equations, Trigonometry aur important questions.",
-        url: "#maths"
-      },
-      {
-        id: 2,
-        title: "Class 10 Science — Physics, Chemistry & Biology",
-        subject: "Science",
-        desc: "Chemical Reactions, Light, Life Processes aur short revision points.",
-        url: "#science"
-      },
-      {
-        id: 3,
-        title: "Class 10 Social Science — History, Civics, Geo & Eco",
-        subject: "Social Science",
-        desc: "Key dates, definitions, map work aur chapter summary.",
-        url: "#sst"
-      },
-      {
-        id: 4,
-        title: "Class 10 English — First Flight & Footprints",
-        subject: "English",
-        desc: "Chapter summary, character sketches aur writing practice.",
-        url: "#english"
-      },
-      {
-        id: 5,
-        title: "Class 10 Hindi — Kshitij & Kritika",
-        subject: "Hindi",
-        desc: "Kavyakhand, Gadyakhand aur important question-answers.",
-        url: "#hindi"
-      }
+    const STORAGE_KEY = "shivanand_typing50_progress_v1";
+
+    const quotes = [
+      "Har roz 15 minute ki steady practice, ek din bina dekhe fast aur clean typing ki aadat bana deti hai.",
+      "Speed ke peeche bhaagne se pehle accuracy pakad lo—raftaar apne aap aa jayegi.",
+      "Ek-ek key par bharosa aur shant dimaag—yahi acchi typing ka asli raaz hai.",
+      "Aaj ka ek level kal ki aasaan aadat banta hai; bas rukna mat."
     ];
 
-    let activeSubject = "all";
-    let searchQuery = "";
+    function build50Levels() {
+      const levels = [];
 
-    const gridEl = document.getElementById("resourceGrid");
-    const countEl = document.getElementById("resourceCount");
-    const searchInput = document.getElementById("searchInput");
-    const sidebar = document.getElementById("sidebar");
-    const overlay = document.getElementById("sidebarOverlay");
-    const menuBtn = document.getElementById("menuBtn");
+      const homeChunks = [
+        "fff jjj fff jjj ff jj fj jf",
+        "ddd kkk ddd kkk dd kk dk kd",
+        "sss lll sss lll ss ll sl ls",
+        "aaa ;;; aaa ;;; aa ;; a; ;a",
+        "asdf jkl; asdf jkl; fjdk slal",
+        "ask lad fall salad flask dad sad",
+        "alllass ask dad fall flask salad",
+        "jafar kaka salaam dada jakar kadam",
+        "fask laks dask jask asdfjkl; ;lkjfdsa",
+        "sad lad ask fall flask dad salad all"
+      ];
 
-    function renderResources() {
-      const filtered = CLASS_10_RESOURCES.filter((item) => {
-        const matchesSubject = activeSubject === "all" || item.subject === activeSubject;
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch =
-          !q ||
-          item.title.toLowerCase().includes(q) ||
-          item.subject.toLowerCase().includes(q) ||
-          item.desc.toLowerCase().includes(q);
-        return matchesSubject && matchesSearch;
-      });
+      const topBotChunks = [
+        "rrr uuu rrr uuu fr ju fur ru ur",
+        "eee iii eee iii de ki die rid side",
+        "www ooo www ooo sw lo wow low owl",
+        "qqq ppp qqq ppp aq ;p pop top pot",
+        "ttt yyy ttt yyy ft jy try yet toy",
+        "vvv nnn vvv nnn fv jn van can fan",
+        "ccc mmm ccc mmm dc km come calm mac",
+        "xxx ,,, xxx ,,, sx l, six box fox",
+        "zzz ... zzz ... az ;. zip zap size",
+        "bbb hhh ggg fff jjj big high hug bag"
+      ];
 
-      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "Item" : "Items"}`;
+      const wordChunks = [
+        "cat bat mat hat rat sat pat fat",
+        "pen hen men ten den red bed led",
+        "pin bin tin win fin sin kin din",
+        "hot pot lot cot dot got rot not",
+        "sun run fun bun gun nut cut hut",
+        "hand land sand band stand plan brand",
+        "fast last past cast vast master faster",
+        "work walk talk call ball hall small",
+        "time line fine mine shine nine kind",
+        "code type fast neat goal step mind"
+      ];
 
-      if (filtered.length === 0) {
-        gridEl.innerHTML = `<div class="empty-box">Is subject ya search ke liye Class 10 ka koi resource nahi mila.</div>`;
-        return;
+      const numSymChunks = [
+        "11 22 33 44 55 12 34 45 21 53",
+        "66 77 88 99 00 67 89 90 78 60",
+        "10 20 30 40 50 60 70 80 90 100",
+        "a1 b2 c3 d4 e5 f6 g7 h8 i9 j0",
+        "2026 level 50 test 100 percent goal",
+        "hi, hello! how are you? all good.",
+        "15 + 25 = 40; 80 - 30 = 50!",
+        "email@example.com #1 (fast_typing)",
+        "Keep calm, type smart, & stay sharp!",
+        "Level 49: 99% accuracy & 50+ WPM!"
+      ];
+
+      const sentences = [
+        "Small daily steps build big skills.",
+        "Focus on clean keystrokes first.",
+        "Practice makes every key feel natural.",
+        "Steady rhythm beats rushed mistakes.",
+        "Every new level makes you sharper.",
+        "Keep your fingers light on the keys.",
+        "Accuracy first, speed will follow soon.",
+        "Consistency turns effort into mastery.",
+        "Read the line once, then type smoothly.",
+        "You have reached Level 50 — great job!"
+      ];
+
+      for (let i = 1; i <= 50; i++) {
+        let stage = "";
+        let text = "";
+
+        if (i <= 10) {
+          stage = "Stage 1 • Home Row Basics";
+          text = homeChunks[i - 1];
+        } else if (i <= 20) {
+          stage = "Stage 2 • Top & Bottom Keys";
+          text = topBotChunks[i - 11];
+        } else if (i <= 30) {
+          stage = "Stage 3 • Everyday Words";
+          text = wordChunks[i - 21];
+        } else if (i <= 40) {
+          stage = "Stage 4 • Numbers & Symbols";
+          text = numSymChunks[i - 31];
+        } else {
+          stage = "Stage 5 • Full Sentences";
+          text = sentences[i - 41];
+        }
+
+        levels.push({ level: i, stage, text });
       }
 
-      gridEl.innerHTML = filtered
-        .map(
-          (item) => `
-          <article class="resource-card">
-            <div class="card-badges">
-              <span class="badge">Class 10</span>
-              <span class="badge badge--subject">${item.subject}</span>
-            </div>
-            <h2 class="card-title">${item.title}</h2>
-            <p class="card-desc">${item.desc}</p>
-            <a class="card-link" href="${item.url}">Open Resource</a>
-          </article>
-        `
-        )
-        .join("");
+      return levels;
     }
 
-    function setSubject(subjectValue) {
-      activeSubject = subjectValue;
+    const allLevels = build50Levels();
+    let currentLevelIndex = 0;
+    let startTimeMs = null;
+    let timerId = null;
+    let completedLevels = {};
 
-      document.querySelectorAll(".ftab").forEach((btn) => {
-        btn.classList.toggle("active", btn.dataset.subject === subjectValue);
-      });
-
-      document.querySelectorAll(".nav-item").forEach((nav) => {
-        nav.classList.toggle("active", nav.dataset.subject === subjectValue);
-      });
-
-      renderResources();
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed.lastLevel === "number") {
+            currentLevelIndex = Math.min(Math.max(parsed.lastLevel, 0), allLevels.length - 1);
+          }
+          if (parsed && parsed.completedLevels) {
+            completedLevels = parsed.completedLevels;
+          }
+        }
+      } catch (e) {}
     }
 
-    document.querySelectorAll(".ftab").forEach((btn) => {
-      btn.addEventListener("click", () => setSubject(btn.dataset.subject));
-    });
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          lastLevel: currentLevelIndex,
+          completedLevels
+        }));
+      } catch (e) {}
+    }
 
-    document.querySelectorAll(".nav-item").forEach((nav) => {
-      nav.addEventListener("click", () => {
-        setSubject(nav.dataset.subject);
-        sidebar.classList.remove("open");
-        overlay.classList.remove("open");
+    function populateLevelSelect() {
+      const sel = document.getElementById("levelSelect");
+      sel.innerHTML = "";
+      allLevels.forEach((lvl, idx) => {
+        const opt = document.createElement("option");
+        const doneMark = completedLevels[lvl.level] ? " ✓" : "";
+        opt.value = idx;
+        opt.textContent = `Level ${lvl.level} — ${lvl.stage}${doneMark}`;
+        sel.appendChild(opt);
       });
+      sel.value = String(currentLevelIndex);
+    }
+
+    function renderTargetHighlight(typed) {
+      const target = allLevels[currentLevelIndex].text;
+      const el = document.getElementById("targetText");
+      let html = "";
+
+      for (let i = 0; i < target.length; i++) {
+        const ch = target[i] === " " ? "&nbsp;" : escapeHtml(target[i]);
+        if (i < typed.length) {
+          if (typed[i] === target[i]) {
+            html += `<span class="char-correct">${ch}</span>`;
+          } else {
+            html += `<span class="char-wrong">${ch}</span>`;
+          }
+        } else if (i === typed.length) {
+          html += `<span class="char-current">${ch}</span>`;
+        } else {
+          html += `<span class="char-pending">${ch}</span>`;
+        }
+      }
+      el.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function updateMetrics() {
+      const target = allLevels[currentLevelIndex].text;
+      const typed = document.getElementById("typingInput").value;
+      const elapsedSec = startTimeMs ? Math.max(1, Math.floor((Date.now() - startTimeMs) / 1000)) : 0;
+
+      let correctChars = 0;
+      for (let i = 0; i < typed.length && i < target.length; i++) {
+        if (typed[i] === target[i]) correctChars++;
+      }
+
+      const accuracy = typed.length > 0 ? Math.round((correctChars / typed.length) * 100) : 100;
+      const minutes = elapsedSec / 60;
+      const wpm = startTimeMs && minutes > 0 ? Math.round((correctChars / 5) / minutes) : 0;
+
+      document.getElementById("levelBadge").textContent = `Level: ${currentLevelIndex + 1} / 50`;
+      document.getElementById("wpmBadge").textContent = `WPM: ${wpm}`;
+      document.getElementById("accBadge").textContent = `Accuracy: ${accuracy}%`;
+      document.getElementById("timeBadge").textContent = `Time: ${elapsedSec}s`;
+
+      renderTargetHighlight(typed);
+
+      if (typed.length >= target.length) {
+        clearInterval(timerId);
+        const lvlNum = currentLevelIndex + 1;
+        completedLevels[lvlNum] = { wpm, accuracy };
+        saveProgress();
+        populateLevelSelect();
+
+        const msgEl = document.getElementById("statusMsg");
+        if (accuracy >= 85) {
+          msgEl.style.color = "#4ade80";
+          msgEl.textContent = `Level ${lvlNum} complete! WPM: ${wpm} • Accuracy: ${accuracy}% — Agle level ke liye ready.`;
+        } else {
+          msgEl.style.color = "#fbbf24";
+          msgEl.textContent = `Line poori hui! Accuracy ${accuracy}% hai—chahein to "Reset Level" se dubara practice karein ya "Next Level" par jayein.`;
+        }
+      }
+    }
+
+    function loadLevel(idx) {
+      currentLevelIndex = Math.min(Math.max(idx, 0), allLevels.length - 1);
+      clearInterval(timerId);
+      startTimeMs = null;
+
+      const item = allLevels[currentLevelIndex];
+      document.getElementById("stageLabel").textContent = `${item.stage} • Level ${item.level}`;
+      const inputEl = document.getElementById("typingInput");
+      inputEl.value = "";
+      inputEl.focus();
+
+      document.getElementById("statusMsg").style.color = "#7dd3fc";
+      document.getElementById("statusMsg").textContent = completedLevels[item.level]
+        ? `Pichla best: ${completedLevels[item.level].wpm} WPM (${completedLevels[item.level].accuracy}% accuracy)`
+        : "Type karte hi timer aur WPM apne aap shuru ho jayenge.";
+
+      document.getElementById("quoteBox").textContent = `"${quotes[currentLevelIndex % quotes.length]}"`;
+
+      populateLevelSelect();
+      saveProgress();
+      updateMetrics();
+    }
+
+    function resetCurrentLevel() {
+      loadLevel(currentLevelIndex);
+    }
+
+    function goToNextLevel() {
+      if (currentLevelIndex < allLevels.length - 1) {
+        loadLevel(currentLevelIndex + 1);
+      } else {
+        loadLevel(0);
+      }
+    }
+
+    function prevLevel() {
+      if (currentLevelIndex > 0) {
+        loadLevel(currentLevelIndex - 1);
+      }
+    }
+
+    document.getElementById("levelSelect").addEventListener("change", function (e) {
+      loadLevel(parseInt(e.target.value, 10) || 0);
     });
 
-    searchInput.addEventListener("input", (e) => {
-      searchQuery = e.target.value;
-      renderResources();
+    document.getElementById("typingInput").addEventListener("input", function () {
+      if (!startTimeMs && this.value.length > 0) {
+        startTimeMs = Date.now();
+        clearInterval(timerId);
+        timerId = setInterval(updateMetrics, 500);
+      }
+      updateMetrics();
     });
 
-    menuBtn.addEventListener("click", () => {
-      sidebar.classList.toggle("open");
-      overlay.classList.toggle("open");
+    window.addEventListener("DOMContentLoaded", function () {
+      loadProgress();
+      loadLevel(currentLevelIndex);
     });
-
-    overlay.addEventListener("click", () => {
-      sidebar.classList.remove("open");
-      overlay.classList.remove("open");
-    });
-
-    document.getElementById("logoHome").addEventListener("click", () => {
-      searchInput.value = "";
-      searchQuery = "";
-      setSubject("all");
-    });
-
-    renderResources();
   </script>
 </body>
 </html>
