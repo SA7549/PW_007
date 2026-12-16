@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Class 10 Study Hub</title>
+  <style>
+    :root {
+      --bg: #f5f2ec;
+      --surface: #fffef9;
+      --surface-2: #faf7f0;
+      --primary: #c88a1a;
+      --primary-dark: #7d4e0e;
+      --primary-light: #faefd3;
+      --primary-glow: rgba(200, 138, 26, 0.16);
+      --text: #1c1814;
+      --text-2: #44403a;
+      --muted: #78706a;
+      --border: #e5e0d5;
+      --sidebar-w: 220px;
+      --topbar-h: 64px;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(28, 24, 20, 0.07);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-w);
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 20px 12px;
+      z-index: 200;
+      transition: transform 0.25s ease;
+    }
+
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 0 10px 20px;
+      cursor: pointer;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .logo-text {
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .sidebar-nav ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      padding: 10px 14px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    /* Main Wrapper & Topbar */
+    .main-wrapper {
+      margin-left: var(--sidebar-w);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-w);
+      right: 0;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 24px;
+      z-index: 150;
+    }
+
+    .hamburger-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .search-container {
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px var(--primary-glow);
+    }
+
+    .count-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Content Area */
+    .content-area {
+      margin-top: var(--topbar-h);
+      padding: 24px;
+    }
+
+    .page-header {
+      margin-bottom: 18px;
+    }
+
+    .page-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+    }
+
+    .page-subtitle {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 2px;
+    }
+
+    /* Subject Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .ftab {
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text-2);
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .ftab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Cards Grid */
+    .resource-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .resource-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 2px dashed var(--border);
+    }
+
+    .card-badges {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .badge--subject {
+      background: #e0e7ff;
+      color: #3730a3;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .card-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    .card-link {
+      display: inline-block;
+      text-align: center;
+      margin-top: 6px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.84rem;
+      text-decoration: none;
+    }
+
+    .card-link:hover {
+      background: var(--primary-dark);
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .sidebar-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 24, 20, 0.45);
+      z-index: 190;
+    }
+
+    @media (max-width: 1100px) {
+      .resource-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-overlay.open {
+        display: block;
+      }
+      .main-wrapper,
+      .topbar {
+        margin-left: 0;
+        left: 0;
+      }
+      .hamburger-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .resource-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+  <!-- Sidebar (Sirf Class 10 Subjects) -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo" id="logoHome">
+      <div class="logo-badge">10</div>
+      <span class="logo-text">Class 10 Hub</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <ul id="sidebarSubjects">
+        <li class="nav-item active" data-subject="all">All Subjects</li>
+        <li class="nav-item" data-subject="Mathematics">Mathematics</li>
+        <li class="nav-item" data-subject="Science">Science</li>
+        <li class="nav-item" data-subject="Social Science">Social Science</li>
+        <li class="nav-item" data-subject="English">English</li>
+        <li class="nav-item" data-subject="Hindi">Hindi</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <header class="topbar">
+      <button class="hamburger-btn" id="menuBtn" aria-label="Toggle Menu">☰</button>
+
+      <div class="search-container">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-input"
+          placeholder="Class 10 book, chapter, ya subject search karein..."
+        />
+      </div>
+
+      <div class="topbar-right">
+        <span class="count-pill" id="resourceCount">0 Items</span>
+      </div>
+    </header>
+
+    <main class="content-area">
+      <div class="page-header">
+        <div>
+          <h1 class="page-title">Class 10 Study Resources</h1>
+          <p class="page-subtitle">Keval Class 10 ke subjects, books aur notes ka organized filter</p>
+        </div>
+      </div>
+
+      <!-- Subject Filter Tabs -->
+      <div class="filter-tabs" id="filterTabs">
+        <button class="ftab active" data-subject="all">All</button>
+        <button class="ftab" data-subject="Mathematics">Mathematics</button>
+        <button class="ftab" data-subject="Science">Science</button>
+        <button class="ftab" data-subject="Social Science">Social Science</button>
+        <button class="ftab" data-subject="English">English</button>
+        <button class="ftab" data-subject="Hindi">Hindi</button>
+      </div>
+
+      <!-- Cards Grid -->
+      <section class="resource-grid" id="resourceGrid"></section>
+    </main>
+  </div>
+
+  <script>
+    // Keval Class 10 ke resources yahan rakhein
+    const CLASS_10_RESOURCES = [
+      {
+        id: 1,
+        title: "Class 10 Mathematics — Chapter Notes & Practice",
+        subject: "Mathematics",
+        desc: "Polynomials, Quadratic Equations, Trigonometry aur important questions.",
+        url: "#maths"
+      },
+      {
+        id: 2,
+        title: "Class 10 Science — Physics, Chemistry & Biology",
+        subject: "Science",
+        desc: "Chemical Reactions, Light, Life Processes aur short revision points.",
+        url: "#science"
+      },
+      {
+        id: 3,
+        title: "Class 10 Social Science — History, Civics, Geo & Eco",
+        subject: "Social Science",
+        desc: "Key dates, definitions, map work aur chapter summary.",
+        url: "#sst"
+      },
+      {
+        id: 4,
+        title: "Class 10 English — First Flight & Footprints",
+        subject: "English",
+        desc: "Chapter summary, character sketches aur writing practice.",
+        url: "#english"
+      },
+      {
+        id: 5,
+        title: "Class 10 Hindi — Kshitij & Kritika",
+        subject: "Hindi",
+        desc: "Kavyakhand, Gadyakhand aur important question-answers.",
+        url: "#hindi"
+      }
+    ];
+
+    let activeSubject = "all";
+    let searchQuery = "";
+
+    const gridEl = document.getElementById("resourceGrid");
+    const countEl = document.getElementById("resourceCount");
+    const searchInput = document.getElementById("searchInput");
+    const sidebar = document.getElementById("sidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+    const menuBtn = document.getElementById("menuBtn");
+
+    function renderResources() {
+      const filtered = CLASS_10_RESOURCES.filter((item) => {
+        const matchesSubject = activeSubject === "all" || item.subject === activeSubject;
+        const q = searchQuery.trim().toLowerCase();
+        const matchesSearch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.subject.toLowerCase().includes(q) ||
+          item.desc.toLowerCase().includes(q);
+        return matchesSubject && matchesSearch;
+      });
+
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "Item" : "Items"}`;
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = `<div class="empty-box">Is subject ya search ke liye Class 10 ka koi resource nahi mila.</div>`;
+        return;
+      }
+
+      gridEl.innerHTML = filtered
+        .map(
+          (item) => `
+          <article class="resource-card">
+            <div class="card-badges">
+              <span class="badge">Class 10</span>
+              <span class="badge badge--subject">${item.subject}</span>
+            </div>
+            <h2 class="card-title">${item.title}</h2>
+            <p class="card-desc">${item.desc}</p>
+            <a class="card-link" href="${item.url}">Open Resource</a>
+          </article>
+        `
+        )
+        .join("");
+    }
+
+    function setSubject(subjectValue) {
+      activeSubject = subjectValue;
+
+      document.querySelectorAll(".ftab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.subject === subjectValue);
+      });
+
+      document.querySelectorAll(".nav-item").forEach((nav) => {
+        nav.classList.toggle("active", nav.dataset.subject === subjectValue);
+      });
+
+      renderResources();
+    }
+
+    document.querySelectorAll(".ftab").forEach((btn) => {
+      btn.addEventListener("click", () => setSubject(btn.dataset.subject));
+    });
+
+    document.querySelectorAll(".nav-item").forEach((nav) => {
+      nav.addEventListener("click", () => {
+        setSubject(nav.dataset.subject);
+        sidebar.classList.remove("open");
+        overlay.classList.remove("open");
+      });
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderResources();
+    });
+
+    menuBtn.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+      overlay.classList.toggle("open");
+    });
+
+    overlay.addEventListener("click", () => {
+      sidebar.classList.remove("open");
+      overlay.classList.remove("open");
+    });
+
+    document.getElementById("logoHome").addEventListener("click", () => {
+      searchInput.value = "";
+      searchQuery = "";
+      setSubject("all");
+    });
+
+    renderResources();
+  </script>
+</body>
+</html>
