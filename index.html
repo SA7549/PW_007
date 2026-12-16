@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing50 — 50 Level Typing App | @SHIVANAND ARYAN</title>
+  <title>Typing50 — 50 Level Typing Club Style | @SHIVANAND ARYAN</title>
   <style>
     * {
       box-sizing: border-box;
     }
     body {
       margin: 0;
-      padding: clamp(16px, 4vw, 32px) clamp(12px, 3vw, 20px) clamp(14px, 3vw, 22px);
+      padding: clamp(14px, 3.5vw, 28px) clamp(10px, 3vw, 18px) clamp(14px, 3vw, 22px);
       font-family: "Segoe UI", Arial, sans-serif;
       background:
         radial-gradient(circle at 12% 14%, rgba(56, 189, 248, 0.24), transparent 40%),
@@ -26,10 +26,10 @@
       align-items: center;
     }
     .card {
-      background: linear-gradient(160deg, rgba(14, 27, 56, 0.92), rgba(7, 14, 30, 0.97));
-      border: 1px solid rgba(125, 211, 252, 0.34);
-      padding: clamp(20px, 4.5vw, 28px) clamp(15px, 4vw, 24px);
-      max-width: 640px;
+      background: linear-gradient(160deg, rgba(14, 27, 56, 0.93), rgba(7, 14, 30, 0.98));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      padding: clamp(18px, 4vw, 26px) clamp(12px, 3.5vw, 22px);
+      max-width: 760px;
       width: 100%;
       margin: auto;
       border-radius: 22px;
@@ -54,21 +54,21 @@
     }
     .badge {
       display: inline-block;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       padding: 6px 16px;
       border-radius: 999px;
       background: linear-gradient(90deg, #0284c7, #7c3aed, #e11d48, #0284c7);
       background-size: 220% auto;
       color: #ffffff;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.5px;
       letter-spacing: 1.2px;
       box-shadow: 0 0 18px rgba(124, 58, 237, 0.35);
       animation: rgbFlowSlow 7.5s linear infinite;
     }
     h2 {
       margin: 0 0 6px;
-      font-size: clamp(21px, 4.8vw, 26px);
+      font-size: clamp(20px, 4.6vw, 26px);
       font-weight: 900;
       text-align: center;
       background: linear-gradient(90deg, #38bdf8, #a78bfa, #fb7185, #38bdf8);
@@ -78,20 +78,35 @@
       color: transparent;
       animation: rgbFlowSlow 7.5s linear infinite;
     }
-    .sub-text {
-      font-size: 13.5px;
-      color: #cbd5e1;
-      text-align: center;
-      margin: 0 0 14px;
-      line-height: 1.45;
+    .name-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 10px 0 6px;
+      flex-wrap: wrap;
     }
-    .level-bar {
+    input[type="text"].learner-input {
+      flex: 1;
+      min-width: 180px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(125, 211, 252, 0.32);
+      background: #0b1324;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+    }
+    input[type="text"].learner-input:focus {
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    }
+    .top-controls {
       display: flex;
       gap: 8px;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      margin-bottom: 14px;
+      margin: 10px 0 12px;
     }
     select {
       flex: 1;
@@ -101,7 +116,7 @@
       border: 1.5px solid rgba(167, 139, 250, 0.45);
       background: #0b1324;
       color: #ffffff;
-      font-size: 14px;
+      font-size: 13.5px;
       font-weight: 700;
       outline: none;
     }
@@ -109,10 +124,10 @@
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 8px;
-      margin-bottom: 14px;
-      font-size: 13px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
     }
-    @media (min-width: 520px) {
+    @media (min-width: 560px) {
       .stats-grid {
         grid-template-columns: repeat(4, 1fr);
       }
@@ -133,80 +148,151 @@
     .stat-pill.warn {
       color: #fbbf24;
     }
-    .target-box {
-      padding: 16px 14px;
-      border-radius: 14px;
+    .stage-box {
       background: rgba(9, 17, 36, 0.92);
       border: 1px solid rgba(125, 211, 252, 0.32);
+      border-radius: 16px;
+      padding: 16px 14px;
       margin-bottom: 12px;
+      cursor: text;
     }
-    .stage-label {
+    .stage-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
       font-size: 12px;
       font-weight: 800;
       color: #7dd3fc;
       text-transform: uppercase;
-      letter-spacing: 0.7px;
-      margin-bottom: 8px;
-    }
-    .target-text {
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: clamp(17px, 4vw, 21px);
-      line-height: 1.65;
       letter-spacing: 0.6px;
+    }
+    .next-key-hint {
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #e0f2fe;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+    .typing-stream {
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: clamp(19px, 4.4vw, 24px);
+      line-height: 1.7;
+      letter-spacing: 1px;
       word-break: break-word;
       user-select: none;
+      min-height: 64px;
     }
-    .char-pending {
-      color: #94a3b8;
+    .ch-pending {
+      color: #64748b;
     }
-    .char-correct {
+    .ch-ok {
       color: #4ade80;
-      background: rgba(74, 222, 128, 0.12);
-      border-radius: 3px;
+      text-shadow: 0 0 10px rgba(74, 222, 128, 0.25);
     }
-    .char-wrong {
+    .ch-bad {
       color: #f87171;
-      background: rgba(248, 113, 113, 0.22);
-      border-radius: 3px;
+      background: rgba(248, 113, 113, 0.25);
+      border-radius: 4px;
     }
-    .char-current {
+    .ch-active {
       color: #ffffff;
-      background: rgba(56, 189, 248, 0.28);
-      border-bottom: 2px solid #38bdf8;
-      border-radius: 3px;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.35), rgba(167, 139, 250, 0.35));
+      border-bottom: 3px solid #38bdf8;
+      border-radius: 4px;
+      padding: 0 2px;
     }
-    textarea {
+    .mobile-proxy-input {
       width: 100%;
-      min-height: 92px;
-      padding: 12px 14px;
-      font-family: "Consolas", "Courier New", monospace;
-      font-size: 16px;
-      line-height: 1.5;
-      border-radius: 12px;
-      border: 1.5px solid rgba(125, 211, 252, 0.34);
-      background: #0b1324;
-      color: #ffffff;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      background: #070e1e;
+      color: #e2e8f0;
+      font-size: 13px;
       outline: none;
-      resize: vertical;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    textarea:focus {
-      border-color: #a78bfa;
-      box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.2);
+    .mobile-proxy-input:focus {
+      border-color: #38bdf8;
     }
+
+    /* Visual Keyboard */
+    .kb-wrap {
+      background: rgba(7, 13, 28, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 16px;
+      padding: 10px 8px;
+      margin-bottom: 12px;
+      overflow-x: auto;
+    }
+    .kb-row {
+      display: flex;
+      justify-content: center;
+      gap: 4px;
+      margin-bottom: 4px;
+      min-width: 520px;
+    }
+    .kb-row:last-child {
+      margin-bottom: 0;
+    }
+    .key-cap {
+      height: 36px;
+      min-width: 34px;
+      padding: 0 6px;
+      border-radius: 7px;
+      background: #111b33;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      color: #cbd5e1;
+      font-family: "Consolas", monospace;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, background 0.12s ease, border-color 0.12s ease;
+      user-select: none;
+    }
+    .key-cap.home-mark {
+      border-bottom: 2px solid #a78bfa;
+    }
+    .key-cap.space-key {
+      min-width: 210px;
+      font-size: 11px;
+    }
+    .key-cap.target-key {
+      background: linear-gradient(135deg, rgba(2, 132, 199, 0.55), rgba(124, 58, 237, 0.6));
+      border-color: #38bdf8;
+      color: #ffffff;
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+      transform: translateY(-1px);
+    }
+    .key-cap.pressed-ok {
+      background: rgba(74, 222, 128, 0.35);
+      border-color: #4ade80;
+      transform: scale(0.95);
+    }
+    .key-cap.pressed-bad {
+      background: rgba(248, 113, 113, 0.42);
+      border-color: #f87171;
+      transform: scale(0.95);
+    }
+
     .btn-row {
       display: flex;
       gap: 10px;
-      margin-top: 14px;
       flex-wrap: wrap;
     }
     .action-btn {
       flex: 1;
       min-width: 130px;
-      padding: 12px 14px;
-      font-size: 14.5px;
+      padding: 11px 14px;
+      font-size: 14px;
       font-weight: 800;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.4px;
       border: none;
       border-radius: 10px;
       cursor: pointer;
@@ -225,7 +311,7 @@
     }
     .secondary-btn {
       padding: 10px 13px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       border-radius: 10px;
       border: 1.5px solid rgba(167, 139, 250, 0.42);
@@ -238,25 +324,72 @@
       filter: brightness(1.12);
       transform: translateY(-1px);
     }
-    .status-msg {
-      margin-top: 12px;
-      min-height: 22px;
-      font-size: 13.5px;
+    .status-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(11, 19, 36, 0.88);
+      border: 1px solid rgba(125, 211, 252, 0.24);
+      font-size: 13px;
       font-weight: 700;
       text-align: center;
-      color: #7dd3fc;
+      color: #bae6fd;
     }
     .quote-box {
-      margin-top: 14px;
-      padding: 12px 14px;
+      margin-top: 10px;
+      padding: 10px 14px;
       border-radius: 12px;
-      background: rgba(11, 19, 36, 0.85);
+      background: rgba(11, 19, 36, 0.78);
       border-left: 3px solid #a78bfa;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #cbd5e1;
       text-align: center;
       font-style: italic;
     }
+
+    /* Report Card */
+    .report-box {
+      text-align: center;
+      padding: 8px 4px;
+    }
+    .score-big {
+      font-size: 26px;
+      font-weight: 900;
+      margin: 10px 0;
+      background: linear-gradient(90deg, #ff3b5c, #ff9f1c, #2ec4b6, #38bdf8, #a855f7, #ff3b5c);
+      background-size: 240% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: rgbFlowSlow 7.5s linear infinite;
+    }
+    .qr-card {
+      margin: 16px auto 12px;
+      padding: 14px;
+      max-width: 270px;
+      border-radius: 14px;
+      background: #0b1324;
+      border: 1.5px solid rgba(167, 139, 250, 0.5);
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.16);
+      animation: rgbBorderGlowSlow 8s linear infinite;
+    }
+    .qr-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: #7dd3fc;
+      margin-bottom: 10px;
+      letter-spacing: 0.4px;
+    }
+    #qrImage {
+      display: block;
+      margin: 0 auto;
+      width: 175px;
+      height: 175px;
+      padding: 8px;
+      background: #ffffff;
+      border-radius: 10px;
+    }
+
     footer {
       padding: 16px 10px 8px;
       width: 100%;
@@ -322,40 +455,67 @@
 <body>
   <div class="card">
     <div class="header-center">
-      <div class="badge">TYPING50 • 50 LEVELS</div>
-      <h2>Typing50 — Basic to Pro Typing</h2>
-    </div>
-    <p class="sub-text">Level 1 se ekadam basic keys ke saath shuru karein aur dheere-dheere Level 50 tak speed aur accuracy badhayein.</p>
-
-    <div class="level-bar">
-      <select id="levelSelect" aria-label="Choose Level"></select>
-      <button class="secondary-btn" type="button" onclick="resetCurrentLevel()">Reset Level</button>
+      <div class="badge">TYPING50 • CLUB EDITION</div>
+      <h2>Typing50 — Interactive 50 Levels</h2>
     </div>
 
-    <div class="stats-grid">
-      <div class="stat-pill" id="levelBadge">Level: 1 / 50</div>
-      <div class="stat-pill good" id="wpmBadge">WPM: 0</div>
-      <div class="stat-pill warn" id="accBadge">Accuracy: 100%</div>
-      <div class="stat-pill" id="timeBadge">Time: 00s</div>
+    <div id="practiceArea">
+      <div class="name-row">
+        <input
+          type="text"
+          class="learner-input"
+          id="learnerNameInput"
+          placeholder="Apna naam likhein (Report Card ke liye, jaise: Ram)"
+        >
+        <button class="secondary-btn" type="button" onclick="openReportCard()">Get Report Card</button>
+      </div>
+
+      <div class="top-controls">
+        <select id="levelSelect" aria-label="Select Level"></select>
+        <button class="secondary-btn" id="soundBtn" type="button" onclick="toggleSound()">Sound: ON</button>
+        <button class="secondary-btn" type="button" onclick="resetCurrentLevel()">Restart</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-pill" id="levelBadge">Level: 1 / 50</div>
+        <div class="stat-pill good" id="wpmBadge">WPM: 0</div>
+        <div class="stat-pill warn" id="accBadge">Accuracy: 100%</div>
+        <div class="stat-pill" id="timeBadge">Time: 00s</div>
+      </div>
+
+      <div class="stage-box" id="stageBox" onclick="focusMobileInput()">
+        <div class="stage-meta">
+          <span id="stageLabel">Stage 1 • Home Row</span>
+          <span class="next-key-hint" id="nextKeyHint">Next Key: F</span>
+        </div>
+        <div class="typing-stream" id="typingStream"></div>
+        <input
+          type="text"
+          class="mobile-proxy-input"
+          id="mobileInput"
+          placeholder="Direct typing active (Phone keyboard ke liye yahan tap karein)"
+          autocomplete="off"
+          autocorrect="off"
+          autocapitalize="off"
+          spellcheck="false"
+        >
+      </div>
+
+      <div class="kb-wrap" id="keyboardView" aria-hidden="true"></div>
+
+      <div class="status-banner" id="statusBanner">Seedha type karna shuru karein—agla key neeche keyboard par chamak raha hai.</div>
+
+      <div class="btn-row" style="margin-top: 10px;">
+        <button class="action-btn" type="button" onclick="goToNextLevel()">Next Level →</button>
+        <button class="secondary-btn" type="button" onclick="prevLevel()">← Previous</button>
+      </div>
+
+      <div class="quote-box" id="quoteBox">
+        "Har roz 15 minute ki steady practice, ek din bina dekhe fast aur clean typing ki aadat bana deti hai."
+      </div>
     </div>
 
-    <div class="target-box">
-      <div class="stage-label" id="stageLabel">Stage 1 • Home Row Basics</div>
-      <div class="target-text" id="targetText"></div>
-    </div>
-
-    <textarea id="typingInput" placeholder="Yahan type karna shuru karein..." spellcheck="false" autocomplete="off" autocapitalize="off"></textarea>
-
-    <div class="status-msg" id="statusMsg"></div>
-
-    <div class="btn-row">
-      <button class="action-btn" id="nextLevelBtn" type="button" onclick="goToNextLevel()">Next Level</button>
-      <button class="secondary-btn" type="button" onclick="prevLevel()">Previous Level</button>
-    </div>
-
-    <div class="quote-box" id="quoteBox">
-      "Har roz 15 minute ki steady practice, ek din bina dekhe fast aur clean typing ki aadat bana deti hai."
-    </div>
+    <div id="reportArea" class="report-box" style="display: none;"></div>
   </div>
 
   <footer>
@@ -365,7 +525,11 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = "shivanand_typing50_progress_v1";
+    const TEST_SERIES = "Typing50";
+    const SUBJECT_NAME = "Typing Practice (50 Levels)";
+    const STORAGE_KEY = "shivanand_typing50_club_v1";
+    const REPORTS_STORE_KEY = "shivanand_typing50_saved_reports_v1";
+    const REPORT_VIEW_URL = "https://sa7549.github.io/Admin/report/";
 
     const quotes = [
       "Har roz 15 minute ki steady practice, ek din bina dekhe fast aur clean typing ki aadat bana deti hai.",
@@ -374,10 +538,17 @@
       "Aaj ka ek level kal ki aasaan aadat banta hai; bas rukna mat."
     ];
 
+    const KB_ROWS = [
+      ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0", "-", "="],
+      ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P", "[", "]"],
+      ["A", "S", "D", "F", "G", "H", "J", "K", "L", ";", "'"],
+      ["Z", "X", "C", "V", "B", "N", "M", ",", ".", "/"],
+      ["SPACE"]
+    ];
+
     function build50Levels() {
       const levels = [];
-
-      const homeChunks = [
+      const home = [
         "fff jjj fff jjj ff jj fj jf",
         "ddd kkk ddd kkk dd kk dk kd",
         "sss lll sss lll ss ll sl ls",
@@ -389,8 +560,7 @@
         "fask laks dask jask asdfjkl; ;lkjfdsa",
         "sad lad ask fall flask dad salad all"
       ];
-
-      const topBotChunks = [
+      const topBot = [
         "rrr uuu rrr uuu fr ju fur ru ur",
         "eee iii eee iii de ki die rid side",
         "www ooo www ooo sw lo wow low owl",
@@ -402,8 +572,7 @@
         "zzz ... zzz ... az ;. zip zap size",
         "bbb hhh ggg fff jjj big high hug bag"
       ];
-
-      const wordChunks = [
+      const words = [
         "cat bat mat hat rat sat pat fat",
         "pen hen men ten den red bed led",
         "pin bin tin win fin sin kin din",
@@ -415,8 +584,7 @@
         "time line fine mine shine nine kind",
         "code type fast neat goal step mind"
       ];
-
-      const numSymChunks = [
+      const numSym = [
         "11 22 33 44 55 12 34 45 21 53",
         "66 77 88 99 00 67 89 90 78 60",
         "10 20 30 40 50 60 70 80 90 100",
@@ -428,8 +596,7 @@
         "Keep calm, type smart, & stay sharp!",
         "Level 49: 99% accuracy & 50+ WPM!"
       ];
-
-      const sentences = [
+      const sent = [
         "Small daily steps build big skills.",
         "Focus on clean keystrokes first.",
         "Practice makes every key feel natural.",
@@ -443,49 +610,92 @@
       ];
 
       for (let i = 1; i <= 50; i++) {
-        let stage = "";
-        let text = "";
-
-        if (i <= 10) {
-          stage = "Stage 1 • Home Row Basics";
-          text = homeChunks[i - 1];
-        } else if (i <= 20) {
-          stage = "Stage 2 • Top & Bottom Keys";
-          text = topBotChunks[i - 11];
-        } else if (i <= 30) {
-          stage = "Stage 3 • Everyday Words";
-          text = wordChunks[i - 21];
-        } else if (i <= 40) {
-          stage = "Stage 4 • Numbers & Symbols";
-          text = numSymChunks[i - 31];
-        } else {
-          stage = "Stage 5 • Full Sentences";
-          text = sentences[i - 41];
-        }
-
-        levels.push({ level: i, stage, text });
+        if (i <= 10) levels.push({ level: i, stage: "Stage 1 • Home Row", text: home[i - 1] });
+        else if (i <= 20) levels.push({ level: i, stage: "Stage 2 • Top & Bottom", text: topBot[i - 11] });
+        else if (i <= 30) levels.push({ level: i, stage: "Stage 3 • Everyday Words", text: words[i - 21] });
+        else if (i <= 40) levels.push({ level: i, stage: "Stage 4 • Numbers & Symbols", text: numSym[i - 31] });
+        else levels.push({ level: i, stage: "Stage 5 • Full Sentences", text: sent[i - 41] });
       }
-
       return levels;
     }
 
-    const allLevels = build50Levels();
-    let currentLevelIndex = 0;
-    let startTimeMs = null;
-    let timerId = null;
-    let completedLevels = {};
+    const levels = build50Levels();
+    let currentIdx = 0;
+    let learnerName = "";
+    let typedChars = [];
+    let totalKeystrokes = 0;
+    let correctKeystrokes = 0;
+    let startTime = null;
+    let timerInterval = null;
+    let soundEnabled = true;
+    let levelDone = false;
+    let completedMap = {};
+    let audioCtx = null;
 
-    function loadProgress() {
+    function getDeviceInfo() {
+      const ua = navigator.userAgent || "";
+      let os = "Unknown OS";
+      if (/android/i.test(ua)) os = "Android";
+      else if (/iphone|ipad|ipod/i.test(ua)) os = "iOS";
+      else if (/windows/i.test(ua)) os = "Windows";
+      else if (/macintosh|mac os x/i.test(ua)) os = "macOS";
+      else if (/linux/i.test(ua)) os = "Linux";
+
+      let browser = "Browser";
+      if (/edg\//i.test(ua)) browser = "Edge";
+      else if (/opr\//i.test(ua) || /opera/i.test(ua)) browser = "Opera";
+      else if (/firefox|fxios/i.test(ua)) browser = "Firefox";
+      else if (/chrome|crios/i.test(ua)) browser = "Chrome";
+      else if (/safari/i.test(ua)) browser = "Safari";
+
+      let formFactor = "Desktop";
+      if (/tablet|ipad/i.test(ua)) formFactor = "Tablet";
+      else if (/mobile|android|iphone|ipod/i.test(ua)) formFactor = "Mobile";
+
+      return `${os} • ${browser} • ${formFactor}`;
+    }
+
+    function playClickTone(isOk) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = isOk ? "sine" : "triangle";
+        osc.frequency.value = isOk ? 560 : 190;
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.06);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.065);
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("soundBtn").textContent = soundEnabled ? "Sound: ON" : "Sound: OFF";
+    }
+
+    function focusMobileInput() {
+      const inp = document.getElementById("mobileInput");
+      if (inp) inp.focus();
+    }
+
+    function loadSaved() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed && typeof parsed.lastLevel === "number") {
-            currentLevelIndex = Math.min(Math.max(parsed.lastLevel, 0), allLevels.length - 1);
+          const data = JSON.parse(raw);
+          if (typeof data.lastIdx === "number") {
+            currentIdx = Math.min(Math.max(data.lastIdx, 0), levels.length - 1);
           }
-          if (parsed && parsed.completedLevels) {
-            completedLevels = parsed.completedLevels;
+          if (typeof data.learnerName === "string") {
+            learnerName = data.learnerName;
           }
+          if (data.completedMap) completedMap = data.completedMap;
         }
       } catch (e) {}
     }
@@ -493,150 +703,367 @@
     function saveProgress() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          lastLevel: currentLevelIndex,
-          completedLevels
+          lastIdx: currentIdx,
+          learnerName,
+          completedMap
         }));
       } catch (e) {}
     }
 
-    function populateLevelSelect() {
-      const sel = document.getElementById("levelSelect");
-      sel.innerHTML = "";
-      allLevels.forEach((lvl, idx) => {
-        const opt = document.createElement("option");
-        const doneMark = completedLevels[lvl.level] ? " ✓" : "";
-        opt.value = idx;
-        opt.textContent = `Level ${lvl.level} — ${lvl.stage}${doneMark}`;
-        sel.appendChild(opt);
-      });
-      sel.value = String(currentLevelIndex);
-    }
+    function buildKeyboardUI() {
+      const wrap = document.getElementById("keyboardView");
+      wrap.innerHTML = "";
+      const homeKeys = new Set(["A", "S", "D", "F", "J", "K", "L", ";"]);
 
-    function renderTargetHighlight(typed) {
-      const target = allLevels[currentLevelIndex].text;
-      const el = document.getElementById("targetText");
-      let html = "";
-
-      for (let i = 0; i < target.length; i++) {
-        const ch = target[i] === " " ? "&nbsp;" : escapeHtml(target[i]);
-        if (i < typed.length) {
-          if (typed[i] === target[i]) {
-            html += `<span class="char-correct">${ch}</span>`;
+      KB_ROWS.forEach((row) => {
+        const rowDiv = document.createElement("div");
+        rowDiv.className = "kb-row";
+        row.forEach((k) => {
+          const cap = document.createElement("div");
+          cap.className = "key-cap";
+          if (k === "SPACE") {
+            cap.classList.add("space-key");
+            cap.dataset.key = " ";
+            cap.textContent = "SPACE";
           } else {
-            html += `<span class="char-wrong">${ch}</span>`;
+            cap.dataset.key = k.toLowerCase();
+            cap.textContent = k;
+            if (homeKeys.has(k)) cap.classList.add("home-mark");
           }
-        } else if (i === typed.length) {
-          html += `<span class="char-current">${ch}</span>`;
-        } else {
-          html += `<span class="char-pending">${ch}</span>`;
-        }
-      }
-      el.innerHTML = html;
+          rowDiv.appendChild(cap);
+        });
+        wrap.appendChild(rowDiv);
+      });
     }
 
-    function escapeHtml(str) {
-      return String(str)
+    function highlightTargetKey() {
+      const target = levels[currentIdx].text;
+      const expected = target[typedChars.length] || "";
+      const normKey = expected === " " ? " " : expected.toLowerCase();
+
+      const hintEl = document.getElementById("nextKeyHint");
+      if (!expected) {
+        hintEl.textContent = "Completed ✓";
+      } else if (expected === " ") {
+        hintEl.textContent = "Next Key: SPACE";
+      } else {
+        hintEl.textContent = `Next Key: ${expected}`;
+      }
+
+      document.querySelectorAll(".key-cap").forEach((el) => {
+        el.classList.remove("target-key");
+        if (normKey && el.dataset.key === normKey) {
+          el.classList.add("target-key");
+        }
+      });
+    }
+
+    function flashKeyPress(ch, isOk) {
+      const norm = ch === " " ? " " : String(ch || "").toLowerCase();
+      document.querySelectorAll(".key-cap").forEach((el) => {
+        if (el.dataset.key === norm) {
+          el.classList.remove("pressed-ok", "pressed-bad");
+          void el.offsetWidth;
+          el.classList.add(isOk ? "pressed-ok" : "pressed-bad");
+          setTimeout(() => el.classList.remove("pressed-ok", "pressed-bad"), 140);
+        }
+      });
+    }
+
+    function escapeHtml(s) {
+      return String(s)
         .replace(/&/g, "&amp;")
         .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;");
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
     }
 
-    function updateMetrics() {
-      const target = allLevels[currentLevelIndex].text;
-      const typed = document.getElementById("typingInput").value;
-      const elapsedSec = startTimeMs ? Math.max(1, Math.floor((Date.now() - startTimeMs) / 1000)) : 0;
+    function renderStream() {
+      const target = levels[currentIdx].text;
+      const el = document.getElementById("typingStream");
+      let out = "";
 
-      let correctChars = 0;
-      for (let i = 0; i < typed.length && i < target.length; i++) {
-        if (typed[i] === target[i]) correctChars++;
-      }
-
-      const accuracy = typed.length > 0 ? Math.round((correctChars / typed.length) * 100) : 100;
-      const minutes = elapsedSec / 60;
-      const wpm = startTimeMs && minutes > 0 ? Math.round((correctChars / 5) / minutes) : 0;
-
-      document.getElementById("levelBadge").textContent = `Level: ${currentLevelIndex + 1} / 50`;
-      document.getElementById("wpmBadge").textContent = `WPM: ${wpm}`;
-      document.getElementById("accBadge").textContent = `Accuracy: ${accuracy}%`;
-      document.getElementById("timeBadge").textContent = `Time: ${elapsedSec}s`;
-
-      renderTargetHighlight(typed);
-
-      if (typed.length >= target.length) {
-        clearInterval(timerId);
-        const lvlNum = currentLevelIndex + 1;
-        completedLevels[lvlNum] = { wpm, accuracy };
-        saveProgress();
-        populateLevelSelect();
-
-        const msgEl = document.getElementById("statusMsg");
-        if (accuracy >= 85) {
-          msgEl.style.color = "#4ade80";
-          msgEl.textContent = `Level ${lvlNum} complete! WPM: ${wpm} • Accuracy: ${accuracy}% — Agle level ke liye ready.`;
+      for (let i = 0; i < target.length; i++) {
+        const displayCh = target[i] === " " ? "&nbsp;" : escapeHtml(target[i]);
+        if (i < typedChars.length) {
+          out += `<span class="${typedChars[i].ok ? "ch-ok" : "ch-bad"}">${displayCh}</span>`;
+        } else if (i === typedChars.length && !levelDone) {
+          out += `<span class="ch-active">${displayCh}</span>`;
         } else {
-          msgEl.style.color = "#fbbf24";
-          msgEl.textContent = `Line poori hui! Accuracy ${accuracy}% hai—chahein to "Reset Level" se dubara practice karein ya "Next Level" par jayein.`;
+          out += `<span class="ch-pending">${displayCh}</span>`;
         }
       }
+      el.innerHTML = out;
+      highlightTargetKey();
+    }
+
+    function updateStats() {
+      const elapsed = startTime ? Math.max(1, Math.floor((Date.now() - startTime) / 1000)) : 0;
+      const acc = totalKeystrokes > 0 ? Math.round((correctKeystrokes / totalKeystrokes) * 100) : 100;
+      const mins = elapsed / 60;
+      const wpm = startTime && mins > 0 ? Math.round((correctKeystrokes / 5) / mins) : 0;
+
+      document.getElementById("levelBadge").textContent = `Level: ${currentIdx + 1} / 50`;
+      document.getElementById("wpmBadge").textContent = `WPM: ${wpm}`;
+      document.getElementById("accBadge").textContent = `Accuracy: ${acc}%`;
+      document.getElementById("timeBadge").textContent = `Time: ${elapsed}s`;
+
+      return { wpm, acc, elapsed };
+    }
+
+    function handleTypedChar(ch) {
+      if (levelDone) return;
+      const target = levels[currentIdx].text;
+      if (typedChars.length >= target.length) return;
+
+      if (!startTime) {
+        startTime = Date.now();
+        clearInterval(timerInterval);
+        timerInterval = setInterval(updateStats, 400);
+      }
+
+      const expected = target[typedChars.length];
+      const isOk = ch === expected;
+      totalKeystrokes += 1;
+      if (isOk) correctKeystrokes += 1;
+
+      typedChars.push({ char: ch, ok: isOk });
+      playClickTone(isOk);
+      flashKeyPress(ch, isOk);
+      renderStream();
+
+      const stats = updateStats();
+      const banner = document.getElementById("statusBanner");
+
+      if (!isOk) {
+        banner.style.color = "#fda4af";
+        banner.textContent = `Galat key ("${ch === " " ? "SPACE" : ch}") — sahi key "${expected === " " ? "SPACE" : expected}" hai.`;
+      } else {
+        banner.style.color = "#bae6fd";
+        banner.textContent = `Badhiya! ${typedChars.length} / ${target.length} characters complete.`;
+      }
+
+      if (typedChars.length >= target.length) {
+        levelDone = true;
+        clearInterval(timerInterval);
+        const lvlNum = currentIdx + 1;
+        const stars = stats.acc >= 95 ? "★★★" : stats.acc >= 85 ? "★★☆" : "★☆☆";
+        completedMap[lvlNum] = { wpm: stats.wpm, acc: stats.acc, stars };
+        saveProgress();
+        populateSelect();
+
+        banner.style.color = "#4ade80";
+        banner.textContent = `Level ${lvlNum} Complete ${stars} • WPM: ${stats.wpm} • Accuracy: ${stats.acc}% — Report Card dekhne ke liye "Get Report Card" dabayein.`;
+      }
+    }
+
+    function handleBackspace() {
+      if (levelDone || typedChars.length === 0) return;
+      typedChars.pop();
+      renderStream();
+      updateStats();
+    }
+
+    function populateSelect() {
+      const sel = document.getElementById("levelSelect");
+      sel.innerHTML = "";
+      levels.forEach((lvl, idx) => {
+        const opt = document.createElement("option");
+        const mark = completedMap[lvl.level] ? ` (${completedMap[lvl.level].stars})` : "";
+        opt.value = idx;
+        opt.textContent = `Level ${lvl.level} — ${lvl.stage}${mark}`;
+        sel.appendChild(opt);
+      });
+      sel.value = String(currentIdx);
     }
 
     function loadLevel(idx) {
-      currentLevelIndex = Math.min(Math.max(idx, 0), allLevels.length - 1);
-      clearInterval(timerId);
-      startTimeMs = null;
+      currentIdx = Math.min(Math.max(idx, 0), levels.length - 1);
+      clearInterval(timerInterval);
+      typedChars = [];
+      totalKeystrokes = 0;
+      correctKeystrokes = 0;
+      startTime = null;
+      levelDone = false;
 
-      const item = allLevels[currentLevelIndex];
-      document.getElementById("stageLabel").textContent = `${item.stage} • Level ${item.level}`;
-      const inputEl = document.getElementById("typingInput");
-      inputEl.value = "";
-      inputEl.focus();
+      const lvl = levels[currentIdx];
+      document.getElementById("stageLabel").textContent = `${lvl.stage} • Level ${lvl.level}`;
+      document.getElementById("quoteBox").textContent = `"${quotes[currentIdx % quotes.length]}"`;
 
-      document.getElementById("statusMsg").style.color = "#7dd3fc";
-      document.getElementById("statusMsg").textContent = completedLevels[item.level]
-        ? `Pichla best: ${completedLevels[item.level].wpm} WPM (${completedLevels[item.level].accuracy}% accuracy)`
-        : "Type karte hi timer aur WPM apne aap shuru ho jayenge.";
+      const prev = completedMap[lvl.level];
+      const banner = document.getElementById("statusBanner");
+      banner.style.color = "#bae6fd";
+      banner.textContent = prev
+        ? `Pichla Score: ${prev.stars} • ${prev.wpm} WPM • ${prev.acc}% Accuracy — Ab direct type karein.`
+        : "Seedha type karna shuru karein—agla key neeche keyboard par chamak raha hai.";
 
-      document.getElementById("quoteBox").textContent = `"${quotes[currentLevelIndex % quotes.length]}"`;
+      const mob = document.getElementById("mobileInput");
+      if (mob) mob.value = "";
 
-      populateLevelSelect();
+      populateSelect();
       saveProgress();
-      updateMetrics();
+      renderStream();
+      updateStats();
+    }
+
+    function saveStudentReport(reportId, reportData) {
+      try {
+        const raw = localStorage.getItem(REPORTS_STORE_KEY);
+        const store = raw ? JSON.parse(raw) : {};
+        store[reportId] = reportData;
+        localStorage.setItem(REPORTS_STORE_KEY, JSON.stringify(store));
+      } catch (e) {}
+    }
+
+    function encodeReportData(obj) {
+      const bytes = new TextEncoder().encode(JSON.stringify(obj));
+      let bin = "";
+      bytes.forEach((b) => {
+        bin += String.fromCharCode(b);
+      });
+      return btoa(bin).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function renderReportQR(reportUrl) {
+      const qrImg = document.getElementById("qrImage");
+      if (!qrImg) return;
+      qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=1&data=" + encodeURIComponent(reportUrl);
+    }
+
+    function openReportCard() {
+      clearInterval(timerInterval);
+      const nameInput = document.getElementById("learnerNameInput");
+      const typedName = (nameInput ? nameInput.value : "").trim();
+      learnerName = typedName || learnerName || "Learner";
+      saveProgress();
+
+      const stats = updateStats();
+      const completedCount = Object.keys(completedMap).length;
+      const lvlNum = currentIdx + 1;
+      const stars = stats.acc >= 95 ? "★★★" : stats.acc >= 85 ? "★★☆" : "★☆☆";
+
+      const reportPayload = {
+        testSeries: TEST_SERIES,
+        subject: SUBJECT_NAME,
+        name: learnerName,
+        levelReached: `${lvlNum}/50`,
+        levelsCompleted: `${completedCount}/50`,
+        wpm: stats.wpm,
+        accuracy: stats.acc,
+        time: `${stats.elapsed}s`,
+        stars: stars,
+        deviceInfo: getDeviceInfo()
+      };
+
+      const slug = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "_") || "learner";
+      const reportId = `typing50_${slug}_lvl${lvlNum}_${stats.wpm}wpm_${stats.acc}acc`;
+      saveStudentReport(reportId, reportPayload);
+
+      const encodedData = encodeReportData(reportPayload);
+      const qrReportUrl =
+        REPORT_VIEW_URL +
+        "?rid=" + encodeURIComponent(reportId) +
+        "&data=" + encodeURIComponent(encodedData);
+
+      document.getElementById("practiceArea").style.display = "none";
+      const reportArea = document.getElementById("reportArea");
+      reportArea.style.display = "block";
+
+      reportArea.innerHTML =
+        "<h3>Typing Report Card (" + escapeHtml(TEST_SERIES) + ")</h3>" +
+        "<p>Student: <strong>" + escapeHtml(learnerName) + "</strong></p>" +
+        "<div class='score-big'>" + stats.wpm + " WPM • " + stats.acc + "% Acc (" + escapeHtml(stars) + ")</div>" +
+        "<p>Current Level: <strong>Level " + lvlNum + " / 50</strong> • Completed Levels: <strong>" + completedCount + " / 50</strong></p>" +
+        "<p>Time Taken: <strong>" + stats.elapsed + "s</strong> • Device: <strong>" + escapeHtml(reportPayload.deviceInfo) + "</strong></p>" +
+        "<div class='qr-card'>" +
+        "<div class='qr-title'>Report Card QR</div>" +
+        "<img id='qrImage' alt='Report Card QR Code'>" +
+        "</div>" +
+        "<div class='btn-row' style='justify-content:center;'>" +
+        "<button class='action-btn' type='button' onclick='backToPractice()'>Wapas Typing Par Jayein</button>" +
+        "<button class='secondary-btn' type='button' onclick='startFreshSession()'>Naya Naam / Reset</button>" +
+        "</div>";
+
+      renderReportQR(qrReportUrl);
+    }
+
+    function backToPractice() {
+      document.getElementById("reportArea").style.display = "none";
+      document.getElementById("practiceArea").style.display = "block";
+      if (!levelDone && startTime) {
+        timerInterval = setInterval(updateStats, 400);
+      }
+      focusMobileInput();
+    }
+
+    function startFreshSession() {
+      learnerName = "";
+      completedMap = {};
+      currentIdx = 0;
+      saveProgress();
+      const inp = document.getElementById("learnerNameInput");
+      if (inp) inp.value = "";
+      backToPractice();
+      loadLevel(0);
     }
 
     function resetCurrentLevel() {
-      loadLevel(currentLevelIndex);
+      loadLevel(currentIdx);
+      focusMobileInput();
     }
 
     function goToNextLevel() {
-      if (currentLevelIndex < allLevels.length - 1) {
-        loadLevel(currentLevelIndex + 1);
-      } else {
-        loadLevel(0);
-      }
+      loadLevel(currentIdx < levels.length - 1 ? currentIdx + 1 : 0);
+      focusMobileInput();
     }
 
     function prevLevel() {
-      if (currentLevelIndex > 0) {
-        loadLevel(currentLevelIndex - 1);
+      if (currentIdx > 0) {
+        loadLevel(currentIdx - 1);
+        focusMobileInput();
       }
     }
 
-    document.getElementById("levelSelect").addEventListener("change", function (e) {
+    document.getElementById("learnerNameInput").addEventListener("input", function () {
+      learnerName = this.value.trim();
+      saveProgress();
+    });
+
+    document.getElementById("levelSelect").addEventListener("change", (e) => {
       loadLevel(parseInt(e.target.value, 10) || 0);
     });
 
-    document.getElementById("typingInput").addEventListener("input", function () {
-      if (!startTimeMs && this.value.length > 0) {
-        startTimeMs = Date.now();
-        clearInterval(timerId);
-        timerId = setInterval(updateMetrics, 500);
+    window.addEventListener("keydown", (e) => {
+      if (document.activeElement && (document.activeElement.tagName === "SELECT" || document.activeElement.id === "learnerNameInput")) return;
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+      if (e.key === "Backspace") {
+        e.preventDefault();
+        handleBackspace();
+        return;
       }
-      updateMetrics();
+
+      if (e.key.length === 1) {
+        e.preventDefault();
+        handleTypedChar(e.key);
+      }
     });
 
-    window.addEventListener("DOMContentLoaded", function () {
-      loadProgress();
-      loadLevel(currentLevelIndex);
+    document.getElementById("mobileInput").addEventListener("input", function (e) {
+      const val = this.value;
+      if (val && val.length > 0) {
+        const lastCh = val[val.length - 1];
+        this.value = "";
+        handleTypedChar(lastCh);
+      }
+    });
+
+    window.addEventListener("DOMContentLoaded", () => {
+      loadSaved();
+      const inp = document.getElementById("learnerNameInput");
+      if (inp && learnerName) inp.value = learnerName;
+      buildKeyboardUI();
+      loadLevel(currentIdx);
     });
   </script>
 </body>
