@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Typing50 — 50 Level Typing Club Style | @SHIVANAND ARYAN</title>
+  <title>TYPING EDITION — 50-Level Typing Studio | @SHIVANAND ARYAN</title>
   <style>
     * {
       box-sizing: border-box;
@@ -455,8 +455,8 @@
 <body>
   <div class="card">
     <div class="header-center">
-      <div class="badge">TYPING EDITION</div>
-      <h2>Typing Edition — Interactive 50 Levels</h2>
+      <div class="badge">TYPING EDITION • CLUB EDITION</div>
+      <h2>TYPING EDITION — Interactive 50 Levels</h2>
     </div>
 
     <div id="practiceArea">
@@ -465,15 +465,15 @@
           type="text"
           class="learner-input"
           id="learnerNameInput"
-          placeholder="Enter your name (FOR REPORT CARD: Ram)"
+          placeholder="Enter your name for the report card (e.g., Aryan)"
         >
-        <button class="secondary-btn" type="button" onclick="openReportCard()">Get Report Card</button>
+        <button class="secondary-btn" type="button" onclick="openReportCard()">View Report Card</button>
       </div>
 
       <div class="top-controls">
         <select id="levelSelect" aria-label="Select Level"></select>
         <button class="secondary-btn" id="soundBtn" type="button" onclick="toggleSound()">Sound: ON</button>
-        <button class="secondary-btn" type="button" onclick="resetCurrentLevel()">Restart</button>
+        <button class="secondary-btn" type="button" onclick="resetCurrentLevel()">Restart Level</button>
       </div>
 
       <div class="stats-grid">
@@ -493,7 +493,7 @@
           type="text"
           class="mobile-proxy-input"
           id="mobileInput"
-          placeholder="Direct typing active (Phone keyboard ke liye yahan tap karein)"
+          placeholder="Direct typing enabled (Tap here to open the on-screen keyboard on mobile)"
           autocomplete="off"
           autocorrect="off"
           autocapitalize="off"
@@ -503,15 +503,15 @@
 
       <div class="kb-wrap" id="keyboardView" aria-hidden="true"></div>
 
-      <div class="status-banner" id="statusBanner">Seedha type karna shuru karein—agla key neeche keyboard par chamak raha hai.</div>
+      <div class="status-banner" id="statusBanner">Begin typing directly—the next target key is highlighted on the keyboard below.</div>
 
       <div class="btn-row" style="margin-top: 10px;">
         <button class="action-btn" type="button" onclick="goToNextLevel()">Next Level →</button>
-        <button class="secondary-btn" type="button" onclick="prevLevel()">← Previous</button>
+        <button class="secondary-btn" type="button" onclick="prevLevel()">← Previous Level</button>
       </div>
 
       <div class="quote-box" id="quoteBox">
-        "To Improve Your Typing Speed At Least 15 Min Every Day Spends On Your Typing ."
+        "Fifteen minutes of focused daily practice builds effortless speed and lasting accuracy."
       </div>
     </div>
 
@@ -526,16 +526,16 @@
 
   <script>
     const TEST_SERIES = "TYPING EDITION";
-    const SUBJECT_NAME = "Typing Practice (50 Levels)";
-    const STORAGE_KEY = "shivanand_typing50_club_v1";
-    const REPORTS_STORE_KEY = "shivanand_typing50_saved_reports_v1";
+    const SUBJECT_NAME = "Touch Typing Assessment (50 Levels)";
+    const STORAGE_KEY = "shivanand_typing_edition_club_v1";
+    const REPORTS_STORE_KEY = "shivanand_typing_edition_saved_reports_v1";
     const REPORT_VIEW_URL = "https://sa7549.github.io/Admin/report/";
 
     const quotes = [
-      "Har roz 15 minute ki steady practice, ek din bina dekhe fast aur clean typing ki aadat bana deti hai.",
-      "Speed ke peeche bhaagne se pehle accuracy pakad lo—raftaar apne aap aa jayegi.",
-      "Ek-ek key par bharosa aur shant dimaag—yahi acchi typing ka asli raaz hai.",
-      "Aaj ka ek level kal ki aasaan aadat banta hai; bas rukna mat."
+      "Fifteen minutes of focused daily practice builds effortless speed and lasting accuracy.",
+      "Prioritize precision before pace—consistent speed follows naturally.",
+      "Calm focus and clean finger placement are the foundation of confident typing.",
+      "Steady progress across every level turns practice into reliable skill."
     ];
 
     const KB_ROWS = [
@@ -837,10 +837,10 @@
 
       if (!isOk) {
         banner.style.color = "#fda4af";
-        banner.textContent = `Galat key ("${ch === " " ? "SPACE" : ch}") — sahi key "${expected === " " ? "SPACE" : expected}" hai.`;
+        banner.textContent = `Incorrect key ("${ch === " " ? "SPACE" : ch}") — expected "${expected === " " ? "SPACE" : expected}".`;
       } else {
         banner.style.color = "#bae6fd";
-        banner.textContent = `Badhiya! ${typedChars.length} / ${target.length} characters complete.`;
+        banner.textContent = `Progress: ${typedChars.length} / ${target.length} characters typed.`;
       }
 
       if (typedChars.length >= target.length) {
@@ -853,7 +853,7 @@
         populateSelect();
 
         banner.style.color = "#4ade80";
-        banner.textContent = `Level ${lvlNum} Complete ${stars} • WPM: ${stats.wpm} • Accuracy: ${stats.acc}% — Report Card dekhne ke liye "Get Report Card" dabayein.`;
+        banner.textContent = `Level ${lvlNum} Completed ${stars} • WPM: ${stats.wpm} • Accuracy: ${stats.acc}% — Select "View Report Card" to review your summary.`;
       }
     }
 
@@ -894,8 +894,8 @@
       const banner = document.getElementById("statusBanner");
       banner.style.color = "#bae6fd";
       banner.textContent = prev
-        ? `Pichla Score: ${prev.stars} • ${prev.wpm} WPM • ${prev.acc}% Accuracy — Ab direct type karein.`
-        : "Seedha type karna shuru karein—agla key neeche keyboard par chamak raha hai.";
+        ? `Previous Best: ${prev.stars} • ${prev.wpm} WPM • ${prev.acc}% Accuracy — Start typing to begin.`
+        : "Begin typing directly—the next target key is highlighted on the keyboard below.";
 
       const mob = document.getElementById("mobileInput");
       if (mob) mob.value = "";
@@ -956,7 +956,7 @@
       };
 
       const slug = learnerName.toLowerCase().replace(/[^a-z0-9]+/g, "_") || "learner";
-      const reportId = `typing50_${slug}_lvl${lvlNum}_${stats.wpm}wpm_${stats.acc}acc`;
+      const reportId = `typing_edition_${slug}_lvl${lvlNum}_${stats.wpm}wpm_${stats.acc}acc`;
       saveStudentReport(reportId, reportPayload);
 
       const encodedData = encodeReportData(reportPayload);
@@ -970,18 +970,18 @@
       reportArea.style.display = "block";
 
       reportArea.innerHTML =
-        "<h3>Typing Report Card (" + escapeHtml(TEST_SERIES) + ")</h3>" +
-        "<p>Student: <strong>" + escapeHtml(learnerName) + "</strong></p>" +
-        "<div class='score-big'>" + stats.wpm + " WPM • " + stats.acc + "% Acc (" + escapeHtml(stars) + ")</div>" +
+        "<h3>Performance Report Card (" + escapeHtml(TEST_SERIES) + ")</h3>" +
+        "<p>Learner: <strong>" + escapeHtml(learnerName) + "</strong></p>" +
+        "<div class='score-big'>" + stats.wpm + " WPM • " + stats.acc + "% Accuracy (" + escapeHtml(stars) + ")</div>" +
         "<p>Current Level: <strong>Level " + lvlNum + " / 50</strong> • Completed Levels: <strong>" + completedCount + " / 50</strong></p>" +
-        "<p>Time Taken: <strong>" + stats.elapsed + "s</strong> • Device: <strong>" + escapeHtml(reportPayload.deviceInfo) + "</strong></p>" +
+        "<p>Elapsed Time: <strong>" + stats.elapsed + "s</strong> • Device: <strong>" + escapeHtml(reportPayload.deviceInfo) + "</strong></p>" +
         "<div class='qr-card'>" +
-        "<div class='qr-title'>Report Card QR</div>" +
+        "<div class='qr-title'>Report Verification QR Code</div>" +
         "<img id='qrImage' alt='Report Card QR Code'>" +
         "</div>" +
         "<div class='btn-row' style='justify-content:center;'>" +
-        "<button class='action-btn' type='button' onclick='backToPractice()'>Wapas Typing Par Jayein</button>" +
-        "<button class='secondary-btn' type='button' onclick='startFreshSession()'>Naya Naam / Reset</button>" +
+        "<button class='action-btn' type='button' onclick='backToPractice()'>Return to Practice</button>" +
+        "<button class='secondary-btn' type='button' onclick='startFreshSession()'>New Learner / Reset</button>" +
         "</div>";
 
       renderReportQR(qrReportUrl);
